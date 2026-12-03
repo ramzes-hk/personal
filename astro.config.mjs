@@ -7,7 +7,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	// Your production URL. Used for canonical links, the RSS feed, and the sitemap.
-	site: 'https://example.com',
+	site: 'https://ramzes.dev',
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
