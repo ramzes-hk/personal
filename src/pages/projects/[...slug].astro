@@ -1,0 +1,24 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import ProjectMeta from '../../components/ProjectMeta.astro';
+import BlogPost from '../../layouts/BlogPost.astro';
+import { getProjects } from '../../utils';
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: project,
+	}));
+}
+type Props = CollectionEntry<'projects'>;
+
+const project = Astro.props;
+const { title, description, pubDate, heroImage } = project.data;
+const { Content } = await render(project);
+---
+
+<BlogPost title={title} description={description} pubDate={pubDate} heroImage={heroImage}>
+	<ProjectMeta project={project.data} />
+	<Content />
+</BlogPost>

@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+import { AUTHOR } from '../consts';
+---
+
+<Layout title="About" description={`About ${AUTHOR}`}>
+	<p>
+		Who you are, what you do, and what you're interested in. Edit this page in
+		<code>src/pages/about.astro</code>.
+	</p>
+	<p>
+		Add how people can reach you: an email address, or the links in
+		<code>src/consts.ts</code>.
+	</p>
+</Layout>

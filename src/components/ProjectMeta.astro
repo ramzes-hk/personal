@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>['data'];
+}
+
+const { tags, url, repo } = Astro.props.project;
+---
+
+{
+	(tags.length > 0 || url || repo) && (
+		<div class="meta">
+			{tags.length > 0 && (
+				<ul class="tags">
+					{tags.map((tag) => (
+						<li>{tag}</li>
+					))}
+				</ul>
+			)}
+			{url && (
+				<a href={url} target="_blank" rel="noopener">
+					Live ↗
+				</a>
+			)}
+			{repo && (
+				<a href={repo} target="_blank" rel="noopener">
+					Source ↗
+				</a>
+			)}
+		</div>
+	)
+}
+
+<style>
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5em 1em;
+		font-size: 0.85em;
+	}
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.tags li {
+		padding: 0.1em 0.6em;
+		border-radius: 999px;
+		background: rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+	}
+</style>
